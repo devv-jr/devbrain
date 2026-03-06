@@ -22,3 +22,6 @@ def show_table(entries):
             table.add_row(str(entry.id), entry.type, entry.text, ", ".join(entry.tags), entry.created_at[:10], "✓" if entry.completed else "☐")
 
         console.print(table)
+
+def show_error(message):
+    console.print(f"[red]✗[/red] {message}")

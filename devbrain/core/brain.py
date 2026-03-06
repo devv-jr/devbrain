@@ -24,3 +24,27 @@ def list_entries(type=None):
     else:
         cursor.execute("SELECT * FROM entries WHERE type = ? ORDER BY created_at DESC", (type,))
     return [Entry.from_row(row) for row in cursor.fetchall()]
+
+def complete_entry(entry_id):
+    conn = get_connection()
+    ensure_schema(conn)
+    cursor = conn.cursor()
+    cursor.execute("UPDATE entries SET completed = 1 WHERE id = ?", (entry_id,))
+    conn.commit()
+    return cursor.rowcount > 0
+
+def delete_entry(entry_id):
+    conn = get_connection()
+    ensure_schema(conn)
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM entries WHERE id = ?", (entry_id,))
+    conn.commit()
+    return cursor.rowcount > 0
+
+def search_entries(query):
+    conn = get_connection()
+    ensure_schema(conn)
+    cursor = conn.cursor()
+    like_query = f"%{query}%"
+    cursor.execute("SELECT * FROM entries WHERE text LIKE ? ORDER BY created_at DESC", (like_query,))
+    return [Entry.from_row(row) for row in cursor.fetchall()]
