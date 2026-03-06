@@ -1,0 +1,2 @@
+[console_scripts]
+devbrain = devbrain.cli:app
